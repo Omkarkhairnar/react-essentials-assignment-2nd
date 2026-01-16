@@ -1,15 +1,14 @@
 import PortfolioCard from "./components/PortfolioCard";
-import MovieApp from "./components/MovieApp";
+import MovieExplorer from "./components/MovieExplorer";
+import "./App.css";
 
 function App() {
   return (
-    <div>
-      <h1>React Essentials Assignment</h1>
+    <div className="page">
       <PortfolioCard />
-      <MovieApp />
+      <MovieExplorer />
     </div>
   );
 }
 
 export default App;
-

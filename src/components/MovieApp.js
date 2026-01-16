@@ -1,74 +1,63 @@
 import { useState } from "react";
+import MovieCard from "./MovieCard";
 
-function MovieApp() {
-  const moviesData = [
-    { id: 1, title: "Inception" },
-    { id: 2, title: "Interstellar" },
-    { id: 3, title: "Avengers" },
-    { id: 4, title: "Titanic" },
-    { id: 5, title: "Joker" }
+export default function MovieExplorer() {
+  const movies = [
+    { id: 1, title: "Interstellar", year: 2014, rating: 8.6 },
+    { id: 2, title: "Star Wars: A New Hope", year: 1977, rating: 8.6 },
+    { id: 3, title: "The Star", year: 2017, rating: 6.1 },
   ];
 
   const [search, setSearch] = useState("");
-  const [favourites, setFavourites] = useState([]);
+  const [favorites, setFavorites] = useState([]);
 
-  // Filter movies based on search
-  const filteredMovies = moviesData.filter(movie =>
+  const filteredMovies = movies.filter((movie) =>
     movie.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Toggle favourite
-  const toggleFavourite = (movie) => {
-    if (favourites.includes(movie)) {
-      setFavourites(favourites.filter(fav => fav !== movie));
-    } else {
-      setFavourites([...favourites, movie]);
-    }
+  const toggleFavorite = (movie) => {
+    setFavorites((prev) =>
+      prev.some((fav) => fav.id === movie.id)
+        ? prev.filter((fav) => fav.id !== movie.id)
+        : [...prev, movie]
+    );
   };
 
   return (
-    <div className="movie-container">
-      <h2>🎬 Movie Database</h2>
+    <div className="movie-explorer">
+      <h2>Movie Explorer</h2>
 
       <input
-        type="text"
         placeholder="Search movie..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <h3>All Movies</h3>
-      {filteredMovies.length === 0 ? (
+      {search === "" && <p>Start typing to search movies</p>}
+      {search !== "" && filteredMovies.length === 0 && (
         <p>No movies found</p>
-      ) : (
-        filteredMovies.map(movie => (
-          <div key={movie.id} className="movie-card">
-            <span>{movie.title}</span>
-            <button onClick={() => toggleFavourite(movie)}>
-              {favourites.includes(movie) ? "❌ Remove" : "❤️ Favourite"}
-            </button>
-          </div>
-        ))
       )}
 
-      <hr />
+      <div className="movie-list">
+        {filteredMovies.map((movie) => (
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            toggleFavorite={toggleFavorite}
+            isFavorite={favorites.some((fav) => fav.id === movie.id)}
+          />
+        ))}
+      </div>
 
-      {/* 🔥 B5.1 FAVOURITE MOVIES SECTION */}
-      <h3>❤️ Favourite Movies</h3>
-
-      {favourites.length === 0 ? (
-        <p>No favourite movies yet</p>
-      ) : (
-        favourites.map((movie, index) => (
-          <div key={index} className="movie-card">
-            {movie.title}
-          </div>
-        ))
-      )}
+      <div className="favorites">
+        <h3>Favorite Movies</h3>
+        {favorites.length === 0 && (
+          <p>You haven’t added any favourites yet</p>
+        )}
+        {favorites.map((movie) => (
+          <p key={movie.id}>{movie.title}</p>
+        ))}
+      </div>
     </div>
   );
 }
-
-export default MovieApp;
-
-

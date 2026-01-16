@@ -1,0 +1,10 @@
+import TaskActions from '/TaskAction';
+
+function TaskItem({task , deletTask , editTask}){
+    return (
+        <div className="task-item">
+            <
+        </div>
+    )
+
+}

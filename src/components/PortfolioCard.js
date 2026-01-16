@@ -1,53 +1,55 @@
 import { useState } from "react";
-import profileImg from "../images/headphone.jpeg";
-import profileImg2 from "../images/laptop.jpeg";
 import Skills from "./Skills";
 
 function PortfolioCard() {
+  const photos = [
+    "https://i.pravatar.cc/150?img=12",
+    "https://i.pravatar.cc/150?img=32",
+    "https://i.pravatar.cc/150?img=45",
+  ];
 
-  const mySkills = ["HTML", "CSS", "JavaScript", "React"];
-
-  // ✅ state MUST be inside component
-  const [darkMode, setDarkMode] = useState(false);
-  const [currentImg, setCurrentImg] = useState(profileImg);
-  const [likes, setLikes] = useState(0);
-
+  const [dark, setDark] = useState(false);
+  const [likes, setLikes] = useState(128);
+  const [photoIndex, setPhotoIndex] = useState(0);
 
   return (
-    <div className={darkMode ? "card dark" : "card"}>
-      <img src={currentImg} alt="Profile" className="profile-img" />
-
-     
-      <h4>React Developer</h4>
+    <div className={dark ? "card dark" : "card"}>
+      <img src={photos[photoIndex]} alt="profile" />
+      <h3>TuteDude</h3>
+      <p>Product Designer & Frontend Engineer</p>
 
       <p>
-        I am a passionate React learner who loves building simple and interactive
-        web applications.
+        I design and build calm, focused product experiences for fast-moving
+        teams.
       </p>
 
-      <Skills skills={mySkills} />
+      <Skills
+        skills={[
+          "Design Systems",
+          "React",
+          "TypeScript",
+          "Figma",
+          "Accessibility",
+        ]}
+      />
 
-      <button onClick={() => setDarkMode(!darkMode)}>
-        Toggle Theme
+      <div className="buttons">
+        <button onClick={() => setDark(!dark)}>Toggle Theme</button>
+        <button
+          onClick={() =>
+            setPhotoIndex((photoIndex + 1) % photos.length)
+          }
+        >
+          Change Photo
+        </button>
+        <button onClick={() => alert("Thanks for visiting!")}>
+          Show Alert
+        </button>
+      </div>
+
+      <button className="like" onClick={() => setLikes(likes + 1)}>
+        ❤️ {likes}
       </button>
-
-      <button
-        onClick={() =>
-          setCurrentImg(currentImg === profileImg ? profileImg2 : profileImg)
-        }
-      >
-        Change Photo
-      </button>
-
-      <button onClick={() => alert("Thanks for visiting my portfolio!")}>
-        Show Alert
-      </button>
-      <p>❤️ Likes: {likes}</p>
-
-<button onClick={() => setLikes(likes + 1)}>
-  Like Profile
-</button>
-
     </div>
   );
 }
